@@ -302,8 +302,7 @@ const AllTrips = () => {
             </div>
           </div>
           <div
-            className="control-card-box"
-            style={{ padding: 0, overflow: "hidden" }}
+            className="control-card-box trip-table-box"
           >
             <div className="trip-table-scroll">
               <table className="trip-table">

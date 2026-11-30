@@ -192,16 +192,28 @@ const LiveTracking = () => {
                 }`}
                 onClick={() => handleMarkerClick(marker)}
               >
-                <div>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "10px",
+                  }}
+                >
                   <strong style={{ color: "var(--accent)" }}>
                     {marker.driverName}
                   </strong>
+                  <p style={{ margin: 0 }}>
+                    {new Date(marker.createdAt).toLocaleDateString("en-IN")}
+                  </p>
                 </div>
 
                 <div>Driver ID: {marker.driverId}</div>
                 <div>Trip No: {marker.tripNo || marker.tripId}</div>
                 {marker.tripStatus && <div>Status: {marker.tripStatus}</div>}
-                {marker.currentLeg && <div>Current Leg: {marker.currentLeg}</div>}
+                {marker.currentLeg && (
+                  <div>Current Leg: {marker.currentLeg}</div>
+                )}
 
                 <div className="live-driver-location">
                   <span className="location-icon">
