@@ -51,6 +51,7 @@ export const deleteTrip = createAsyncThunk(
     }
   },
 );
+
 export const getTripById = createAsyncThunk(
   "getTripById",
   async (id, { rejectWithValue }) => {

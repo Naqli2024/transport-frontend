@@ -3,10 +3,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { getAllDrivers } from "../../redux/Driver/DriverSlice";
 import TripMap from "../../components/Map/TripMap";
 import { SlLocationPin } from "react-icons/sl";
+import { getTripById } from "../../redux/Trip/TripSlice";
 
 const LiveTracking = () => {
   const dispatch = useDispatch();
   const { drivers } = useSelector((state) => state.driver);
+  const {tripDetail} = useSelector((state) => state.trip);
   const [selectedTripId, setSelectedTripId] = useState(null);
   const [focusedMarker, setFocusedMarker] = useState(null);
   const [places, setPlaces] = useState({});
@@ -14,6 +16,10 @@ const LiveTracking = () => {
   useEffect(() => {
     dispatch(getAllDrivers());
   }, [dispatch]);
+
+  useEffect(() => {
+    dispatch(getTripById(selectedTripId));
+  },[selectedTripId]);
 
   const markers = useMemo(() => {
     return (drivers || [])
@@ -204,7 +210,7 @@ const LiveTracking = () => {
                     {marker.driverName}
                   </strong>
                   <p style={{ margin: 0 }}>
-                    {new Date(marker.createdAt).toLocaleDateString("en-IN")}
+                    {selectedTripId && new Date(tripDetail?.createdAt).toLocaleDateString("en-IN")}
                   </p>
                 </div>
 
