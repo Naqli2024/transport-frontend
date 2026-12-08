@@ -1594,20 +1594,21 @@ select {
   padding: 10px;
   height: 100%;
   max-height: 400px;
-  overflow-x: auto;
-  overflow-y: scroll;
 }
 
 .control-card-box.trip-table-box {
   padding: 0;
   overflow: hidden;
+  height: 400px;
+  max-height: 400px;
 }
 
 
 .trip-table-scroll {
   width: 100%;
   height: 100%;
-  /* overflow: auto; */
+  overflow-x: auto;
+  overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
 

@@ -304,7 +304,7 @@ const AllTrips = () => {
           <div
             className="control-card-box trip-table-box"
           >
-            <div className="trip-table-scroll" style={{ overflow: "scroll" }}>
+            <div className="trip-table-scroll">
               <table className="trip-table">
                 <thead>
                   <tr>
