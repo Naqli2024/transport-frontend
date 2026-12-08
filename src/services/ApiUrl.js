@@ -9,3 +9,5 @@ export const CustomerApiUrl = "/transport/api/customer";
 export const BrokerApiUrl = "/transport/api/broker";
 export const FuelApiUrl = "/transport/api/fuel";
 export const LocationApiUrl = "/transport/api/location";
+
+

@@ -56,6 +56,7 @@ const TripGeneratorModal = ({
     vehicleId: "",
     vehicleCategory: "",
     vendorAmount: "",
+    tripCreatingDate: "",
     journeyType: "Multi Leg",
     journeyLegs: [emptyLeg(1)],
     vendorId: "",
@@ -121,7 +122,9 @@ const TripGeneratorModal = ({
           driver2: leg.driver2 || undefined,
           customerId: leg.customerId || undefined,
           brokerId: leg.brokerId || undefined,
-          brokerAmount: leg.brokerId ? Number(leg.brokerAmount) || 0 : undefined,
+          brokerAmount: leg.brokerId
+            ? Number(leg.brokerAmount) || 0
+            : undefined,
           driverAdvance: (leg.driverAdvance || [])
             .filter((a) => a.date || a.amount)
             .map((a) => ({ date: a.date, amount: Number(a.amount) || 0 })),
@@ -144,7 +147,9 @@ const TripGeneratorModal = ({
           to: leg.to,
           customerId: leg.customerId || undefined,
           brokerId: leg.brokerId || undefined,
-          brokerAmount: leg.brokerId ? Number(leg.brokerAmount) || 0 : undefined,
+          brokerAmount: leg.brokerId
+            ? Number(leg.brokerAmount) || 0
+            : undefined,
           commodity: leg.commodity,
           uom: leg.uom,
           weight,
@@ -224,18 +229,18 @@ const TripGeneratorModal = ({
           return;
         }
         if (
-        form.vendorAmount === "" ||
-        form.vendorAmount === null ||
-        form.vendorAmount === undefined
-      ) {
-        toast.error("Please enter vendor amount");
-        return;
-      }
+          form.vendorAmount === "" ||
+          form.vendorAmount === null ||
+          form.vendorAmount === undefined
+        ) {
+          toast.error("Please enter vendor amount");
+          return;
+        }
 
-      if (Number(form.vendorAmount) < 0) {
-        toast.error("Vendor amount cannot be negative");
-        return;
-      }
+        if (Number(form.vendorAmount) < 0) {
+          toast.error("Vendor amount cannot be negative");
+          return;
+        }
       }
 
       setIsSubmitting(true);
@@ -244,6 +249,7 @@ const TripGeneratorModal = ({
         vehicleId: form.vehicleId,
         vehicleCategory: form.vehicleCategory,
         journeyType: form.journeyType,
+        tripCreatingDate: form.tripCreatingDate,
         journeyLegs: buildJourneyLegsForCreate(),
         ...(fleetSource === "Vendor" && {
           vendorId: form.vendorId || "",
@@ -251,7 +257,7 @@ const TripGeneratorModal = ({
           vendorAmount: Number(form.vendorAmount),
         }),
       };
-      console.log("CREATE TRIP PAYLOAD:",payload);
+      console.log("CREATE TRIP PAYLOAD:", payload);
       try {
         const res = await dispatch(addTrip(payload)).unwrap();
         toast.success(res?.message);
@@ -271,8 +277,18 @@ const TripGeneratorModal = ({
       const newLegs = buildNewLegsForEdit();
       const advanceUpdates = buildDriverAdvanceUpdates();
 
-      if (newLegs.length === 0 && advanceUpdates.length === 0) {
-        toast.error("Nothing to update — add a new leg or a driver advance.");
+      const tripDateChanged =
+        form.tripCreatingDate !==
+        (trip?.tripCreatingDate ? toDateInputValue(trip.tripCreatingDate) : "");
+
+      if (
+        newLegs.length === 0 &&
+        advanceUpdates.length === 0 &&
+        !tripDateChanged
+      ) {
+        toast.error(
+          "Nothing to update — add a new leg, driver advance, or change the trip date.",
+        );
         setIsSubmitting(false);
         return;
       }
@@ -280,6 +296,17 @@ const TripGeneratorModal = ({
       if (newLegs.length > 0) {
         await dispatch(
           editTrip({ id: trip._id, data: { journeyLegs: newLegs } }),
+        ).unwrap();
+      }
+
+      if (tripDateChanged) {
+        await dispatch(
+          editTrip({
+            id: trip._id,
+            data: {
+              tripCreatingDate: form.tripCreatingDate,
+            },
+          }),
         ).unwrap();
       }
 
@@ -447,6 +474,20 @@ const TripGeneratorModal = ({
             </div>
           </div>
           <div className="trip-generator-modal-body">
+            <div className="col-md-5 trip-date">
+              <label className="driver-screw-flabel">Trip Date</label>
+              <input
+                value={form.tripCreatingDate}
+                type="date"
+                onChange={(e) =>
+                  setForm((prev) => ({
+                    ...prev,
+                    tripCreatingDate: e.target.value,
+                  }))
+                }
+                className="driver-screw-input"
+              />
+            </div>
             {step === 1 && (
               <JourneyTypeSelector
                 form={form}

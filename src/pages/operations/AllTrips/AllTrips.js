@@ -304,10 +304,11 @@ const AllTrips = () => {
           <div
             className="control-card-box trip-table-box"
           >
-            <div className="trip-table-scroll">
+            <div className="trip-table-scroll" style={{ overflow: "scroll" }}>
               <table className="trip-table">
                 <thead>
                   <tr>
+                    <th>Date</th>
                     <th>Trip ID</th>
                     <th>Type</th>
                     <th>Journey</th>
@@ -339,6 +340,7 @@ const AllTrips = () => {
 
                       return (
                         <tr key={t._id}>
+                          <td>{new Date(t.tripCreatingDate).toLocaleDateString("en-IN")}</td>
                           <td>{t.tripNo}</td>
 
                           <td>{t.fleetSource}</td>

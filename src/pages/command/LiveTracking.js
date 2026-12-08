@@ -8,7 +8,7 @@ import { getTripById } from "../../redux/Trip/TripSlice";
 const LiveTracking = () => {
   const dispatch = useDispatch();
   const { drivers } = useSelector((state) => state.driver);
-  const {tripDetail} = useSelector((state) => state.trip);
+  const { tripDetail } = useSelector((state) => state.trip);
   const [selectedTripId, setSelectedTripId] = useState(null);
   const [focusedMarker, setFocusedMarker] = useState(null);
   const [places, setPlaces] = useState({});
@@ -19,7 +19,7 @@ const LiveTracking = () => {
 
   useEffect(() => {
     dispatch(getTripById(selectedTripId));
-  },[selectedTripId]);
+  }, [selectedTripId]);
 
   const markers = useMemo(() => {
     return (drivers || [])
@@ -210,7 +210,10 @@ const LiveTracking = () => {
                     {marker.driverName}
                   </strong>
                   <p style={{ margin: 0 }}>
-                    {selectedTripId && new Date(tripDetail?.createdAt).toLocaleDateString("en-IN")}
+                    {selectedTripId &&
+                      new Date(tripDetail?.tripCreatingDate).toLocaleDateString(
+                        "en-IN",
+                      )}
                   </p>
                 </div>
 
