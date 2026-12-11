@@ -282,7 +282,7 @@ const TripOverViewPage = ({
   const totalExpenses =
     totalLoadingCost +
     totalUnloadingCost +
-    totalFuelCost +
+    // totalFuelCost +
     totalPCCost +
     totalWeighbridgeFee;
 
